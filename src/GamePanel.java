@@ -4,11 +4,14 @@ import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 
+import javax.imageio.ImageIO;
 import javax.swing.JPanel;
 
 import Magic.Spell;
 
 import java.awt.Rectangle;
+import java.awt.image.BufferedImage;
+import java.io.File;
 import java.util.ArrayList;
 
 public class GamePanel extends JPanel implements Runnable {
@@ -24,6 +27,7 @@ public class GamePanel extends JPanel implements Runnable {
     KeyHandler keyHandler = new KeyHandler();
     MouseHandler mouseHandler = new MouseHandler();
     Sound backgroundMusic = new Sound();
+    public BufferedImage enemySprite;
     private int fps = 90;
     private long drawInterval = 1000000000 / fps;
     public Player player = new Player(this, keyHandler, mouseHandler);
@@ -46,6 +50,12 @@ public class GamePanel extends JPanel implements Runnable {
         backgroundMusic.loop();
         //activePlatforms.add(new Platform(200, 450, 100, 20));
         //activePlatforms.add(new Platform(500, 420, 100, 20));
+        try {
+            enemySprite = ImageIO.read(new File("res/evil_wizard.png"));
+        } catch (Exception e) {
+            System.out.println("Could not load player sprite!");
+            e.printStackTrace();
+        }
     }
 
     public void addPlatforms() {
@@ -143,7 +153,7 @@ public class GamePanel extends JPanel implements Runnable {
                 // Spell/Enemy Collision
                 Entity target = getCollidingEntity(new Rectangle(spell2.posX, spell2.posY, 10, 10));
                 if (target != null) {
-                    target.currentHealth -= spell2.damage;
+                    target.damage(spell2.damage);
                     if (target.currentHealth == 0) {
                         activeEnemies.remove(target);
                     }
@@ -256,7 +266,7 @@ public class GamePanel extends JPanel implements Runnable {
 
             // Draw Enemies
             for (int i = activeEnemies.size() - 1; i >= 0; i--) {
-                activeEnemies.get(i).draw(g2);
+                activeEnemies.get(i).draw(g2, enemySprite);
             }
 
             //  Draw Player

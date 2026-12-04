@@ -67,8 +67,9 @@ public class Player {
         double angle = Math.atan2(dY, dX);
 
         // Spell on click
+        // TO DO: Implement a method to change "active spell" which alters a global damage, velocity, speed, etc values
         if ((mouseH.leftMousePressed == true) && (spellCooldown == 0)) {
-            Spell spell = new Spell(x + width / 2, y + height / 2, 0, 0, 10, 10, angle);
+            Spell spell = new Spell(x + width / 2, y + height / 2, 0, 0, 20, 10, angle);
             gp.activeSpells.add(spell);
             spellCooldown = 20;
         }

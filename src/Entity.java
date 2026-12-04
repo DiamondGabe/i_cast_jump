@@ -1,6 +1,7 @@
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Rectangle;
+import java.awt.image.BufferedImage;
 
 public class Entity {
     public int x;
@@ -9,6 +10,7 @@ public class Entity {
     public int height;
     protected int maxHealth;
     protected int currentHealth;
+    public int iFrames = 15;
     public int damage = 5;
     private Rectangle bounds;
     public boolean facingLeft = false;
@@ -53,8 +55,29 @@ public class Entity {
         return damage;
     }
 
-    public void draw(Graphics g) {
-        g.setColor(Color.ORANGE);
-        g.fillRect(x, y-height, width, height);
+    public void damage(int dmg) {
+        if (iFrames == 0) {
+            iFrames = 30;
+            currentHealth -= dmg;
+            Sound hurt_sound = new Sound();
+            hurt_sound.loadFile("res/ouch.wav");
+            hurt_sound.setVolume(150);
+            hurt_sound.play();
+        } else {iFrames -= 1;}
+    }
+
+    public void draw(Graphics g, BufferedImage sprite) {
+        if (sprite != null) {
+            if (facingLeft == true) {
+                g.drawImage(sprite, x, y-height, width, height, null);
+            } else {g.drawImage(sprite, x+width, y-height, -width, height, null);}
+        } else {
+            // In case the image failed to load, so enemies aren't invisible
+            g.setColor(Color.ORANGE);
+            g.fillRect(x, y, width, height);
+        }
+
+        //g.setColor(Color.ORANGE);
+        // g.fillRect(x, y-height, width, height);
     }
 }
