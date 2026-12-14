@@ -57,7 +57,7 @@ public class Entity {
 
     public void damage(int dmg) {
         if (iFrames == 0) {
-            iFrames = 30;
+            iFrames = 10;
             currentHealth -= dmg;
             Sound hurt_sound = new Sound();
             hurt_sound.loadFile("res/ouch.wav");
@@ -76,6 +76,14 @@ public class Entity {
             g.setColor(Color.ORANGE);
             g.fillRect(x, y, width, height);
         }
+
+        // Entity Health Bar
+        int healthBarValue = currentHealth;
+        if (healthBarValue < 0) {healthBarValue = 0;}
+        g.setColor(Color.WHITE);
+        g.fillRect(x - width, y - 20 - height, maxHealth*5, 10);
+        g.setColor(Color.RED);
+        g.fillRect(x - width, y - 20 - height, healthBarValue*5, 10);
 
         //g.setColor(Color.ORANGE);
         // g.fillRect(x, y-height, width, height);
